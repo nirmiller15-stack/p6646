@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>איתור הסמכות · פלס״ר 6646</title>
-<meta name="theme-color" content="#a81a1b">
+<title>פלס״ר 6646</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -22,7 +21,7 @@
     --in:#1e8e3e; --in-soft:#e6f4ea; --home:#b06000; --home-soft:#fef7e0; --out:#80868b; --out-soft:#f1f3f4;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html{background:#a81a1b}
+  html{background:#fff linear-gradient(110deg,#d3171a 0%,#9a1a19 55%,#5b1b19 100%) top/100% 50vh no-repeat}
   body{min-height:100vh;}
   html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,Roboto,Arial,sans-serif;font-size:15px}
   button{font-family:inherit;cursor:pointer}
@@ -131,6 +130,30 @@
   body.locked .datebar,body.locked .upd{display:none}
   .loading{padding:60px 20px;text-align:center;color:var(--sub)}
   .err{background:#fce8e6;color:#a50e0e;margin:16px;padding:14px;border-radius:12px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 16px 0}
+  .stat{border-radius:12px;padding:10px 12px}
+  .stat .sv{font-family:Roboto,sans-serif;font-size:26px;font-weight:700;line-height:1.1}
+  .stat .sk{font-size:13px;font-weight:500;margin-top:2px}
+  .stat.in{background:var(--in-soft);color:var(--in)} .stat.home{background:var(--home-soft);color:var(--home)} .stat.out{background:var(--out-soft);color:var(--out)}
+  .moves{font-size:13px;color:var(--sub);padding:8px 16px 0}
+  .tools{display:flex;align-items:center;gap:8px;padding:12px 16px 0}
+  .tgl{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 12px;border:1px solid var(--line);border-radius:20px;background:#fff;font-size:14px;font-weight:500;color:var(--ink)}
+  .tgl i{position:relative;width:32px;height:18px;border-radius:9px;background:#c4c7c5;transition:background .15s}
+  .tgl i:after{content:"";position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:right .15s}
+  .tgl.on i{background:var(--red)} .tgl.on i:after{right:16px}
+  .rbtn{margin-inline-start:auto;height:40px;padding:0 18px;border:0;border-radius:20px;background:var(--red);color:#fff;font-size:14px;font-weight:700}
+  .tm{border-top:1px solid var(--line)}
+  .tm>summary{display:flex;align-items:center;gap:10px;padding:14px 16px;font-size:16px;font-weight:700}
+  .tm>summary .tc{margin-inline-start:auto;display:flex;gap:6px}
+  .tm>summary .tc span{font-family:Roboto,Heebo,sans-serif;font-size:12px;font-weight:500;padding:3px 8px;border-radius:10px}
+  .tm>summary:after{content:"";width:8px;height:8px;border-left:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(-45deg);margin-top:-4px;transition:transform .15s}
+  .tm[open]>summary:after{transform:rotate(135deg);margin-top:4px}
+  .tm .sec:first-child{margin-top:0}
+  .seg{display:flex;background:var(--chip);border-radius:20px;padding:3px;margin:14px 0 10px}
+  .seg button{flex:1;height:34px;border:0;border-radius:17px;background:none;font-size:14px;font-weight:500;color:var(--sub)}
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .rep{white-space:pre-wrap;background:var(--chip);border-radius:12px;padding:12px 14px;font-family:inherit;font-size:14px;line-height:1.55;max-height:48vh;overflow:auto;margin:0}
+  .rtitle{font-size:20px;font-weight:700;margin-top:6px}
 </style>
 </head>
 <body>
@@ -140,7 +163,7 @@
       <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 318.5 165.5"><path fill="#fff" d="m156.1 163.3c-.3-.1-3.6-3-7.4-6.5c-5.7-5.1-7-6.5-7.1-7.3c-.1-.8-.2-.9-.9-.7c-6.5 2-10.9 1.2-14.6-2.8c-2.1-2.3-3.3-4.5-4.6-8.4l-1-3.1l-2.2-.4c-2.2-.5-5.5-2.3-7.4-4.2c-1-.9-1.1-.9-3.9-.7c-4.6 .4-8.8-.9-12.4-3.6c-2.1-1.6-3.1-1.9-6.4-1.8c-3.7 0-7.7-.7-10.1-1.9c-1-.5-3.1-2-4.7-3.4c-1.5-1.4-3.1-2.7-3.5-3c-.5-.3-2.3-.6-5.2-.7c-6.4-.4-10.8-1.9-14.8-4.8c-1.8-1.5-3.7-3.7-7.9-9.7c-.8-1.1-1.3-1.4-3.1-2c-5.9-1.9-10.8-5.3-13.7-9.4c-1.5-2.1-2.3-3.8-3.7-7.8l-1-3l-3.3-1.8c-4.1-2.2-6-3.7-9.3-7.3c-1.7-2-2.9-3.7-3.8-5.5c-1.6-3.4-2.6-6.4-2.2-6.8c.2-.1 6.3-.1 13.6 0c15.9 .4 20.5 .5 49.6 .8c12.4 .1 22.9 .3 23.5 .4c1.2 .1 1.6 .9 2 3.6c.3 2.9 1.5 6.5 3 9.7c.8 1.7 1.6 3.1 1.7 3.1c.5 0 .5-.6-.1-3.1c-.9-3.2-.5-10.3 .6-13.3c1.6-4.2 3.2-6.7 6.3-10c2.8-3.1 3.2-3.3 6.8-5c2.9-1.4 4.4-2 6.8-2.4c5.8-.9 9.3-.4 14.1 1.9c3.3 1.7 6.9 4.8 8.9 7.8c.7 1 1.4 1.8 1.5 1.8c.5 0 .3-3.6-.4-7.7c-.3-1.7-1-6.3-1.4-10.1c-.5-3.8-1.1-7.3-1.2-7.6c-.4-.7 .1-1.7 2-3.7c.7-.7 2.8-3.1 4.7-5.1c8.1-9.1 14.9-16.3 15.5-16.3c.5 0 2.3 2.1 12 13.3c4 4.6 7.8 8.9 8.3 9.5c1.4 1.5 1.5 2.4 .8 5.5c-.3 1.5-.7 3.6-.8 4.6c-.2 .9-.5 2.9-.8 4.2c-.3 1.3-.5 2.8-.5 3.3c0 .6-.3 2.1-.7 3.4c-.3 1.4-.7 3.7-.8 5.1c-.2 2.4-.2 2.6 .4 2.5c.3-.1 .8-.7 1.2-1.4c1-2.1 5.4-6.3 7.8-7.5c3.4-1.7 6.6-2.6 9.9-2.8c2.7-.3 3.3-.2 7.1 .8c2.3 .6 4.9 1.5 6 2c2.2 1.1 6.8 5 8.3 7.2c1.4 1.9 3.6 6.2 4.4 8.6c.9 2.7 1.1 7 .6 10.9c-.6 4.5-.5 5 .7 3.3c1.1-1.7 3.1-7.2 3.6-9.9c.4-3.1 .7-3.7 1.9-3.9c.5-.1 20.3-.1 44 .1c37 .2 43.2 .3 43.6 .7c.5 .5 .3 .9-.9 3.6c-.7 1.7-1.7 3.7-2.2 4.5c-1.3 1.9-5.8 6.7-6.9 7.4c-.6 .3-1.3 .9-1.7 1.2c-.6 .6-1.9 1.3-6.1 3.5c-1.4 .7-1.6 1-2.6 3.5c-1.5 3.8-4.4 8.4-6.6 10.4c-1.8 1.6-5.2 4-7.3 5c-1.4 .8-5.1 2-5.9 2c-.9 0-1.2 .7-2.7 2.9c-2 3-5.5 6.9-8.1 8.7c-1.5 1.1-5.7 2.7-8 3.1c-.8 .1-3.4 .4-5.9 .5l-4.4 .2l-1.8 1.6c-2.6 2.6-6.9 5-10.8 6.2c-1.7 .6-3.1 .7-7 .7c-4.7 .1-4.8 .1-6 1c-1.7 1.3-5.6 3.1-7.6 3.6c-1.2 .3-3 .3-5.1 .2l-3.4-.2l-2.4 1.8c-2.4 1.9-4 2.6-6.6 3c-1.5 .2-2.5 1.1-2.5 2.1c0 1-.7 1.9-1.6 3.8c-2.5 5.4-6.3 8.5-11.5 9.5c-2.3 .5-2.1 .5-7.3-.8c-.5-.2-.7 0-1.1 .7c-.2 .5-1 1.4-1.7 2c-.7 .5-3.9 3.2-7.1 5.9c-5.5 4.6-6.3 5.1-7.5 4.6zm2.9-4.7c.3-.3 2-1.8 3.8-3.4c1.8-1.5 3.8-3.3 4.6-4c1.3-1 1.4-1.3 1.2-2.1c-.6-2.3-1.3-2.3-3.8 0c-6.7 5.8-7.3 6.3-8 5.9c-.5-.4-.7-3.9-.3-8.5c.2-2 .4-8.8 .6-15.1c.4-11.9 .4-12.3-1-12.3c-1.3 0-1.6 1.3-1.6 3c0 1.8-1.1 8.2-1.8 10.6c-.3 1-2 4.8-3.9 8.4c-1.8 3.7-3.3 7-3.3 7.5c0 .7 .6 1.5 2.8 3.4c1.5 1.3 3.7 3.4 4.9 4.6c3.3 3.2 4.1 3.4 5.8 2zm23-11.4c3.3-1 8-5.8 8-8.1c0-2.4-.2-.8-2.1 1.3c-3.5 3.6-5.4 4.3-9.8 3.2c-2.5-.6-2.8-.6-3.5-.1c-1.4 .8-1.2 2.2 .4 3.2c2.1 1.3 4.1 1.4 7 .5zm-44.3-.9c1.8-.4 2.2-.6 2.5-1.4c.3-.7 .3-1.2 0-1.8c-.4-.9-1.1-1-3-.3c-.8 .3-2 .5-2.6 .5c-2.3 0-5.8-2-7.4-4.3c-.6-.9-1.4-1.9-1.7-2.2c-.6-.5-.6-.5-.8 0c-.4 .9 .8 3.6 2.2 5.2c2.2 2.5 3.8 3.6 5.7 4.2c2.2 .5 2.5 .6 5.1 .1zm45.5-4.2c1.1-.3 4.7-3.2 5.3-4.3c.3-.5 .9-1.6 1.3-2.5c.9-1.4 1.2-4 .5-4c-.6 0-.7 .8-1.1 1.7c-1.1 2.1-5.8 6.6-7.4 7.2c-.9 .4-2 .4-3.7 .3c-1.9-.1-2.3-.1-2.2 .3c.3 .6 1.4 1.1 3.3 1.4c1.6 .3 2.4 .3 4-.1zm-37.9-1.3c1.5-1.8 3.2-4.8 3.2-5.6c0-.8-.9-1.5-1.9-1.1c-.7 .2-2.1 1.4-2.1 1.8c0 .4-.5 1-1.2 1.9c-1.5 2.4-1.7 3.3-.8 4c.9 .6 1.6 .4 2.7-1zm27.2 .5l.7-.9l-1-1.6c-3.2-5.1-3.5-5.5-5-4.9c-.8 .2-1 .5-1 1.5c-.3 2.5 2.9 7.1 4.7 6.9c.5-.1 1.2-.5 1.6-1m-33.9-.8c2.6-1.1 2.3-2.3-.4-1.3c-2 .7-4.4 .6-6-.2c-1.6-.8-4.8-4-5.8-5.6c-.6-1.2-.7-1.2-.8-.3c-.2 1.8 3.3 6.4 5.7 7.4c1.5 .6 5.8 .6 7.3 0zm42.5-3.9c.8-.3 2.1-.9 2.8-1.4c2.5-2 5.4-7.9 4.2-8.6c-.1-.1-.9 .9-1.8 2.1c-.8 1.3-1.6 2.3-1.8 2.3c-.3 0-.6 .3-.9 .6c-.8 1.2-3.9 1.8-5.7 1.1c-3.1-1.2-5.4-4.5-6.2-8.7c-.6-3.3-.8-3.8-1.5-3.8c-.7 0-1 1.4-.3 4.7c.6 3.5 1.2 5.1 2.5 7.3c1.3 2.1 2.7 3.3 4.9 4.2c1.9 .7 1.9 .7 3.8 .1zm-43.4-1.3c2.3-.8 4-2.5 5.5-5.3c1.7-3.4 3-10.1 1.9-10.8c-.6-.3-1 .5-1.3 2.5c-.6 4.5-3.1 8.4-6.3 9.8c-1 .5-2.1 .9-2.3 .9c-.3 0-1.4-.5-2.5-1c-1.8-.8-2.2-1.2-3.3-3c-.7-1.1-1.4-2-1.6-1.9c-1.1 .3-.3 3 1.9 6.5c.7 1.1 4.1 3 5.3 3c1.2 0 1.5-.3 2.7-.7zm61.2-4.5c.6-.3 1.1-.8 1.2-1.3c.1-.5 .2-.9 .1-.9c-.1 0-.6-.4-1.1-.8c-1.7-1.1-2.7-1.3-3.1-.5c-.4 .8-.5 3.8-.2 4.2c.3 .2 1.6 0 3-.7zm-79.5-2.9c0-2.1 0-2.4-.7-2.4c-.8-.2-3.7 1.5-3.7 2.1c0 .7 2.7 2.8 3.8 2.7c.6-.1 .6-.3 .6-2.4zm31.6 .3c.7-1.1 1.1-7.6 .5-8.2c-.6-.8-1.6-.9-2.4-.3c-.8 .7-1.9 8-1.3 8.8c.7 .9 2.6 .7 3.2-.3m15.7 .4c.4-.5 .3-7.5-.1-8.2c-.1-.2-.8-.3-1.5-.3c-1.8 0-2.1 .6-1.9 4.4c.2 3.7 .5 4.5 2 4.5c1.5 0 1.3-.2 1.5-.4zm47.5-3.1c1.5-.6 1.9-.8 1.9-1.4c0-.6-.5-1-2.2-1.9c-3.6-2-9.7-6.1-12.3-8.4c-1.4-1.2-2.8-2.4-3.2-2.7c-.3-.3-1.7-1.7-3-3.1c-1.4-1.4-2.8-2.7-3.1-2.9c-.8-.4-4.3 .3-6.1 1.3c-.8 .4-.9 .6-.7 1.3c.3 1.4 1.6 3.4 3.9 6.3c2.3 2.8 6.3 6.9 7.5 7.5c.3 .2 1.5 1 2.6 1.7c5 3.4 9.7 4.1 14.7 2.3zm-27.3-1.6c.4-1.3 .8-3.2 .8-4.1c.1-1.8 0-2-1.3-3.5c-.7-1-2-2.9-2.8-4.3c-2.2-3.9-2.7-4.3-4.5-4.1c-2.1 .3-2.7 .8-2.7 2c0 1.5 2.6 7.7 4.5 11c1.8 2.8 4.3 5.6 4.9 5.4c.2-.1 .7-1.1 1.1-2.4zm-76.3 .3c2-.6 5.4-2.2 7.6-3.7c1.9-1.3 5.8-5.1 8.1-7.9c4.3-5.4 4.7-6.4 2.9-7.3c-1.1-.6-4.5-1.8-5.1-1.8c-.2 0-1.7 1.3-3.2 2.9c-4.2 4.3-4.2 4.3-8.9 7.9c-1.9 1.4-5.1 3.3-8 4.8c-3.2 1.6-4.9 2.7-4.9 3c0 1.1 5.6 3 8.2 2.7c.9-.1 2.4-.4 3.4-.6zm21.5-1.3c2.8-3 7.1-11.4 7.1-13.9c0-2.5-1-1.9-2.9-1.9l-1.7 0l-2.3 3.4c-1.2 1.8-2.8 4-3.5 4.8c-1.3 1.6-1.4 2-.9 5.3c.3 2.4 1.1 4.5 1.7 4.5c.6 0 1.4-1 2.5-2.2zm102.2-2.2c3.8-1.4 6.9-4 5.4-4.4c-.2-.1-1.3-.4-2.4-.7c-4.8-1.4-12-4.6-16.9-7.6c-2.6-1.6-9.5-6.5-11.6-8.3c-1.3-1.1-2.2-1.6-2.8-1.6c-1.1 0-8.3 3.9-8.6 4.6c-.3 .8 .6 3.1 1.2 3.3c.3 .1 1 .7 1.6 1.5c1.4 1.7 6.4 5.8 9.2 7.7c5.3 3.4 10.6 5.7 14.4 6.2c3.5 .5 8.2 .2 10.5-.7zm-141.9-1.5c2.3-.4 4.3-1 7.3-2.3c6-2.7 7-3.3 12.7-8.1c6.2-5.2 7.5-7 6-8.4c-1.2-1-6.9-3.9-7.8-4c-.5 0-1.6 .6-2.8 1.5c-1.8 1.4-3.7 2.7-9.1 6.4c-3.2 2.2-14.4 7.5-15.9 7.5c-1.4 0-.7 .1-.9 .3c-.2 .1-1.1 .4-2 .7c-3.4 .8-4.1 1.1-4.1 1.7c0 .9 4.9 3.9 7.6 4.6c3.2 .8 5.1 .8 9 .1zm78.8-2.6c.7-.7 .8-6.2 .1-6.7c-.4-.3-15.3-1.4-23-1.7c-3.7-.1-3.8-.1-4.3 .7c-.4 .6-.5 1.5-.4 3.9l.1 3.1l2.8 .3c4.3 .4 13.9 .8 19.3 .9c4 0 5-.1 5.4-.5zm84.3-3.7c5.7-1.1 9.5-3.1 12.2-6.5c2.2-2.8 2.2-2.8-4.9-3c-3.6-.1-7-.4-8.1-.7c-1-.2-2.7-.6-3.8-.8c-6.3-1.3-15.1-4.3-21.3-7.4c-2.9-1.4-5.4-2.6-5.5-2.6c-.1 0-1.3-.8-2.6-1.7c-1.3-.9-2.7-1.6-3-1.6c-1.2 0-7.9 5.9-7.9 6.9c0 1 3.7 4.2 6.3 5.8c1 .7 2.9 1.8 4.1 2.6c11.1 7.1 25.3 10.8 34.5 9zm-181-2.9c1.4-.3 3.8-.9 5.2-1.3c3.1-1 12.6-5.2 16.4-7.3c3.5-2 8.5-5.5 9.3-6.6c.8-1 .6-2.3-.5-2.8c-.4-.2-1.8-1.4-3.1-2.6c-3.6-3.2-3.4-3.1-6.3-1.3c-3.9 2.4-12.7 6.4-18.4 8.2c-8.9 2.8-13.5 3.6-21.8 3.8c-3.9 .1-7.2 .3-7.4 .4c-.8 .5 .1 1.9 2.4 4.3c3.6 3.6 6.4 4.7 14.1 5.7c2.6 .3 6.5 .1 10.1-.5zm82.9-3.3c.3-.3 .4-7.3 .5-22.3c.1-12.1 .4-25.1 .5-29.1c.2-3.9 .4-12.1 .5-18.1l.2-11.1l-1.1-.6c-1.4-.9-3.5-.8-7 .2c-4.8 1.4-7.5 3-8.2 4.9c-.2 .7-.3 1.4-.2 1.7c.1 .4 .4 3.2 .7 6.4c.3 3.2 .7 7.1 .9 8.7c.4 3.1 .6 5.2 1.6 15.5c.4 3.9 .8 7.3 .9 7.5c.1 .2 .3 1.9 .5 3.8c.2 3.7 .9 9.7 1.7 15.7c.3 1.9 .7 5.2 .9 7.4c.2 2.2 .6 5.1 1 6.5l.5 2.5l2.4 .2c1.4 .1 2.5 .2 2.7 .4c.3 .3 .6 .2 1-.2zm116.5-8c8.9-2.4 13.1-5.5 16.1-11.6c1.1-2.4 .9-3.1-1-2.7c-7.2 1.2-19.6 1.9-24.5 1.2c-8.8-1.3-12.2-2-16.9-3.2c-1.8-.5-3.9-1-4.5-1.2c-1.3-.3-4.9-1.6-11.2-4c-1.9-.7-3.6-1.2-3.8-1.1c-.5 .2-5.4 7.1-6 8.3c-.2 .6-.2 1 .1 1.5c.9 1.2 11.4 6.8 15.9 8.4c1.4 .5 2.8 1 3.2 1.2c.9 .4 6.3 1.9 10.3 2.9c6.5 1.6 16.9 1.7 22.3 .2zm-99-2.8c3.8-8.5 4.4-9.6 9.2-15.7c2.1-2.9 5.9-6 8.7-7.5c5.8-3 10.8-2.8 14 .5c1.8 1.7 2.4 1.6 2.4-.3c0-1.9-1.4-6-2.5-7.7c-1.9-3-6.4-3.6-11.4-1.5c-5.2 2.1-10.3 6.6-13.2 11.6c-.9 1.5-1.8 3.1-2 3.4c-3 5.1-6.4 14.8-6.4 18.3c0 3.5 .3 1 1.2-1.1zm-111.7 .1c4.1-.5 12.4-2.8 16.4-4.5c1.5-.6 8.8-4.1 13-6.2c2.8-1.4 2.8-1.8 .6-5.3c-1.1-1.6-2.4-3.6-2.9-4.5c-.7-1.1-1.3-1.6-1.8-1.6c-.7 0-4 1.1-7 2.3c-3.3 1.4-13.2 4.1-16.9 4.7c-1.1 .2-3 .5-4.3 .8c-4.6 .9-12.8 1.3-19.9 .9c-3.6-.3-6.9-.5-7.1-.7c-.8-.4-5.7-1.4-6.2-1.2c-.3 .1-.5 .6-.5 1.1c0 1.3 2.1 5.2 3.5 6.7c2.9 3 7.9 5.8 13.1 7.1c2.9 .8 3.9 .9 10 .9c4 0 8.1-.2 9.9-.5zm78.8-1.7c-.4-4.1-2.7-11.1-5.5-16.8c-2.1-4.6-9.8-12.9-13.5-14.7c-1-.5-2.2-1-2.5-1.2c-.4-.2-1.6-.4-2.7-.5c-3.8-.3-6.4 1.1-8.1 4.5c-.8 1.4-1.8 6.5-1.5 7.2c.3 .8 .7 .6 2.3-1.1c5.8-5.7 16.6-.9 24.4 10.8c1.6 2.4 4 6.8 4.6 8.6c1.1 3 1.4 3.7 1.9 4.4c.7 1.1 .9 .9 .6-1.2zm63.5-7.3c.6-2.1 .5-6.7-.2-8.4c-2.3-5.6-9.1-4.7-16.6 2.2c-2.9 2.6-4.2 4.4-3.7 5c.4 .4 .5 .4 1.1 0c1.2-.8 5.8-2.2 7.8-2.4c3.3-.4 7.4 1.4 9 4c1 1.6 2 1.5 2.5-.3zm-91.9-.5c1-1.7 2.7-3.1 4.2-3.5c3.8-1.1 7.1-.8 10.7 1c1.6 .7 2.2 .9 2.5 .6c.3-.3 .3-.5 0-.9c-.3-.3-.6-.9-.7-1.3c-.5-1-4.4-4.9-6.1-6c-1.8-1.2-4.3-2.3-6.6-2.8c-1.4-.3-1.8-.3-2.9 .3c-2.8 1.4-3.9 4.2-3.7 8.9c.3 4.6 1.2 5.9 2.6 3.7zm100.8-4.2c1-1.1 2.5-4.2 3.5-7.1c2.2-6.4 1.2-13.9-2.4-19.5c-4.9-7.6-11.7-10.7-21-9.7c-3.9 .5-7.5 2.2-10.6 5c-2.3 2.2-5.2 6.1-5.2 7.2c0 .3-.3 1.6-.7 2.8c-1 3.3-3.2 12.2-3.5 14.1c-.1 .9-.4 2.4-.7 3.3c-.2 .9-.4 1.9-.4 2.2c0 .9 .8 .8 1.2-.1c1.4-3 4.4-8.4 5.6-9.9c2.4-3.3 8.2-8.7 11.1-10.5c3.1-1.8 5.1-2.3 8.8-2.3c3.2 0 3.5 .1 5.2 1.1c3.7 2 6.2 5.7 7.2 10.4c.4 1.9 .5 3.7 .3 8c-.2 6.5-.1 6.8 1.6 5zm-109.9-1.4c-.1-.5-.3-2.5-.4-4.4c-.2-3.1-.1-3.9 .7-7.4c1.9-8.2 5.8-12.3 12-12.7c2.3-.1 4.2 .3 7.3 1.7c1.6 .6 5.6 3.7 7.8 5.9c3 3.1 4.6 5.3 7 9.8c1.2 2.2 2.4 4.2 2.6 4.6c.2 .4 .5 1.1 .7 1.7c.4 .9 .4 .9 .7 .3c.1-.3 .1-1.1 0-1.6c-.2-.6-.5-2.4-.7-4.1c-.2-1.7-.5-3.5-.7-4c-.2-.5-.5-2.1-.8-3.6c-1.5-8.6-2.6-11.8-5.7-15.5c-1.9-2.5-5.4-4.9-8.7-6c-1.9-.7-3.3-1-6.1-1.1c-3.5-.1-3.8-.1-6.7 .9c-3.8 1.3-6.9 3.4-9.4 6.3c-2.2 2.6-3.5 4.9-4.8 8.7c-.7 2.2-.9 3.1-.9 6.3c0 2.7 .2 4.5 .7 6.3c1.1 4.3 3.8 8.9 5.2 8.9c1.4 0 .5-.2 .3-1zm176.5 .5c7.2-1 17-4.3 20.2-6.9c.5-.5 1.2-1 1.7-1.3c1.4-.9 6-5.3 6.5-6.3c.7-1.4 .6-2.5-.3-2.7c-.4-.1-17.6-.2-38.3-.2l-37.6-.1l-.6 .9c-.4 .4-.8 1.2-1 1.7c-.6 1.7-1.4 4.6-1.4 5.2c0 .8 1.8 2 4.4 3c1.3 .5 2.8 1.1 3.4 1.4c.5 .2 1.4 .5 1.9 .6c1.3 .3 5.5 1.5 6.4 1.9c.3 .1 1 .3 1.5 .4c.4 0 2.6 .5 4.8 1c6.9 1.4 9.4 1.7 18.8 1.8c3.8 0 7.2-.1 9.6-.5zm-228.8-2.8c1.5-.2 5.2-.6 8-.9c2.8-.2 5.9-.6 7-.8c4.7-.9 14.5-3.9 17.7-5.5c2.2-1 2.4-1.7 1.7-5c-.6-2.5-1.6-4.3-2.4-4.5c-.4-.1-4.6-.2-9.6-.3c-4.9 0-9-.1-9.2-.2c-.1-.1-9.4-.3-20.6-.5c-11.2-.1-23.9-.3-28.3-.5c-7.6-.2-8.1-.2-8.3 .4c-.1 .3-.1 .8 .2 1.1c.2 .3 .6 1 .8 1.5c.3 .6 1.6 2.1 2.9 3.4c3 2.8 11 7.8 14.1 8.6c1.1 .3 2.5 .7 3 1c.6 .2 1.4 .5 1.8 .5c.4 0 1.6 .2 2.8 .5c2 .5 10.2 1.3 13.8 1.4c1 0 3.1-.1 4.6-.2zm121.5-55.3c0-.6-.8-1.7-6.4-8.1c-3.4-4-4.4-5.2-6.4-7.6c-.5-.6-1.1-1.1-1.5-1.1c-.5 0-3.4 2.8-6.2 6c-.7 .8-1.9 2.1-2.7 2.9c-3.3 3.4-6.1 6.8-5.9 7.3c.1 .7 .1 .7 6.2-.2c5.7-.9 10.3-.8 16.9 .4c5.2 1 6 1 6 .3zm0 0"/></svg></div>
       <div class="uname"><div class="u1">סיירת צנחנים</div><div class="u2">פלס״ר 6646</div></div>
     </div>
-    <div class="appt"><h1>איתור הסמכות</h1><span class="upd" id="upd"></span></div>
+    <div class="appt"><span class="upd" id="upd"></span></div>
   </div>
   <div class="datebar">
     <button id="prev" aria-label="יום קודם">›</button>
@@ -185,7 +208,7 @@ const DOW = ['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
 const TEAM_COLORS = {'1':'#c8161b','2':'#1a73e8','3':'#188038','4':'#e37400','5':'#9334e6'};
 
 let D = null;
-const S = { di: 0, group: null, q: null, team: 'הכל', mode: 'quals', term: '' };
+const S = { di: 0, group: null, q: null, team: 'הכל', mode: 'quals', term: '', split: false, repNames: false };
 
 function groupName(g){ return /נהיגה/.test(g) ? 'נהיגה' : g.trim(); }
 function stateOf(v){
@@ -250,11 +273,18 @@ function countIn(qi){ return D.soldiers.filter(s => s.quals.includes(qi) && team
 function render(){
   const app = document.getElementById('app');
   let h = '<div class="chips">';
+  h += '<button class="chip ' + (S.mode==='att' ? 'on' : '') + '" data-att="1">צפי נוכחות</button>';
   groups().forEach(g => h += '<button class="chip ' + (S.mode==='quals' && S.group===g ? 'on' : '') + '" data-g="' + esc(g) + '">' + esc(g) + '</button>');
   h += '<button class="chip ' + (S.mode==='search' ? 'on' : '') + '" data-search="1">חיפוש חייל</button></div>';
   h += '<div class="chips teams">';
   teamsList().forEach(t => h += '<button class="chip ' + (S.team===t ? 'on' : '') + '" data-t="' + esc(t) + '">' + esc(t==='הכל' ? 'כל הפלוגה' : teamLabel(t)) + '</button>');
   h += '</div>';
+
+  if (S.mode === 'att'){
+    h += attView();
+    app.innerHTML = h; bind(); bindAtt();
+    return;
+  }
 
   if (S.mode === 'search'){
     h += '<div class="search"><input id="term" type="search" placeholder="שם או מספר אישי" value="' + esc(S.term) + '"></div>';
@@ -286,6 +316,11 @@ function qualResults(){
   const di = S.di;
   const list = D.soldiers.filter(s => s.quals.includes(S.q) && teamOk(s));
   if (!list.length) return '<div class="empty">אין בעלי הסמכה' + (S.team !== 'הכל' ? ' ב' + teamLabel(S.team) : '') + '</div>';
+  return sections(list);
+}
+
+function sections(list){
+  const di = S.di;
   const inU = [], home = [], out = [];
   list.forEach(s => { const x = st(s, di); (x==='in' ? inU : x==='home' ? home : out).push(s); });
   const byName = (a,b) => (a.team + a.first).localeCompare(b.team + b.first, 'he', {numeric:true});
@@ -395,8 +430,106 @@ window.addEventListener('popstate', () => closeSheet(true));
   sh.addEventListener('touchend', () => { if (y0 === null) return; sh.classList.remove('drag'); if (dy > 90) closeSheet(); else sh.style.transform = ''; y0 = null; dy = 0; });
 })();
 
-function copyText(t){
-  const done = () => toast('הפרטים הועתקו');
+function buckets(list){
+  const di = S.di, b = { inU: [], home: [], out: [], arr: [], lv: [] };
+  list.forEach(s => {
+    const x = st(s, di), v = s.days[di] || '';
+    (x==='in' ? b.inU : x==='home' ? b.home : b.out).push(s);
+    if (ARRIVING.includes(v)) b.arr.push(s);
+    if (LEAVING.includes(v)) b.lv.push(s);
+  });
+  return b;
+}
+function attList(team){ return D.soldiers.filter(s => s.inForecast && (team ? s.team === team : teamOk(s))); }
+function attTeams(){ return teamsList().filter(t => t !== 'הכל' && D.soldiers.some(s => s.inForecast && s.team === t)); }
+
+function attView(){
+  const list = attList(), b = buckets(list);
+  let h = '<div class="stats">' +
+    '<div class="stat in"><div class="sv">' + b.inU.length + '</div><div class="sk">בפלוגה</div></div>' +
+    '<div class="stat home"><div class="sv">' + b.home.length + '</div><div class="sk">בבית</div></div>' +
+    '<div class="stat out"><div class="sv">' + b.out.length + '</div><div class="sk">לא בתעסוקה</div></div></div>';
+  const mv = [];
+  if (b.arr.length) mv.push('מגיעים היום ' + b.arr.length);
+  if (b.lv.length) mv.push('יוצאים היום ' + b.lv.length);
+  if (D.notes && D.notes[S.di]) mv.push(esc(D.notes[S.di]));
+  if (mv.length) h += '<div class="moves">' + mv.join(' · ') + '</div>';
+  h += '<div class="tools">' + (S.team === 'הכל' ? '<button class="tgl ' + (S.split ? 'on' : '') + '" id="split"><i></i>לפי צוותים</button>' : '') +
+       '<button class="rbtn" id="rep">דוח מצב</button></div>';
+  h += '<div class="results" id="res">';
+  if (!list.length) h += '<div class="empty">אין חיילים בצפי</div>';
+  else if (S.team === 'הכל' && S.split){
+    h += '<div style="margin-top:12px">';
+    attTeams().forEach(t => {
+      const tl = attList(t), tb = buckets(tl);
+      h += '<details class="tm"><summary>' + esc(teamLabel(t)) + '<span class="tc"><span class="num" style="background:var(--in-soft);color:var(--in)">בפלוגה ' + tb.inU.length +
+           '</span><span class="num" style="background:var(--home-soft);color:var(--home)">בבית ' + tb.home.length + '</span></span></summary>' + sections(tl) + '</details>';
+    });
+    h += '</div>';
+  } else h += sections(list);
+  return h + '</div>';
+}
+function bindAtt(){
+  const sp = document.getElementById('split');
+  if (sp) sp.onclick = () => { S.split = !S.split; render(); };
+  document.getElementById('rep').onclick = openReport;
+}
+
+function fullDate(iso){ const p = iso.split('-'); return (+p[2]) + '/' + (+p[1]) + '/' + p[0]; }
+function reportText(names){
+  const di = S.di, d = D.dates[di], b = buckets(attList());
+  const L = ['*דוח מצב · פלס״ר 6646' + (S.team !== 'הכל' ? ' · ' + teamLabel(S.team) : '') + '*', 'יום ' + dow(d) + ' ' + fullDate(d) + (D.notes && D.notes[di] ? ' · ' + D.notes[di] : ''), ''];
+  L.push('בפלוגה: ' + b.inU.length);
+  L.push('בבית: ' + b.home.length);
+  if (b.out.length) L.push('לא בתעסוקה: ' + b.out.length);
+  if (b.arr.length || b.lv.length) L.push('מגיעים היום: ' + b.arr.length + ' · יוצאים היום: ' + b.lv.length);
+  const nm = s => fullName(s);
+  const back = s => { const r = nextReturn(s, di); return nm(s) + (r ? ' (חוזר ' + fmt(r) + ')' : ''); };
+  const teams = S.team === 'הכל' ? attTeams() : [S.team];
+  if (S.team === 'הכל'){
+    L.push('', '*לפי צוותים*');
+    teams.forEach(t => { const tb = buckets(attList(t)); L.push(teamLabel(t) + ': בפלוגה ' + tb.inU.length + ' · בבית ' + tb.home.length); });
+  }
+  if (names){
+    teams.forEach(t => {
+      const tb = buckets(attList(t));
+      L.push('', '*' + teamLabel(t) + '*');
+      L.push('בפלוגה (' + tb.inU.length + '): ' + (tb.inU.map(nm).join(', ') || '—'));
+      L.push('בבית (' + tb.home.length + '): ' + (tb.home.map(back).join(', ') || '—'));
+    });
+  } else {
+    const tag = s => nm(s) + (S.team === 'הכל' ? ' (' + teamLabel(s.team).replace('צוות ', '') + ')' : '');
+    if (b.arr.length) L.push('', '*מגיעים היום:* ' + b.arr.map(tag).join(', '));
+    if (b.lv.length) L.push('', '*יוצאים היום:* ' + b.lv.map(tag).join(', '));
+  }
+  return L.join('\n');
+}
+function openReport(){
+  const paint = () => {
+    const t = reportText(S.repNames);
+    let h = '<div class="grab"></div><button class="x" id="sx" aria-label="סגירה">✕</button>';
+    h += '<div class="rtitle">דוח מצב</div><div class="mt">יום ' + dow(D.dates[S.di]) + ' ' + fmt(D.dates[S.di]) + (S.team !== 'הכל' ? ' · ' + esc(teamLabel(S.team)) : '') + '</div>';
+    h += '<div class="seg"><button id="rn0" class="' + (S.repNames ? '' : 'on') + '">מספרים</button><button id="rn1" class="' + (S.repNames ? 'on' : '') + '">עם שמות</button></div>';
+    h += '<pre class="rep">' + esc(t) + '</pre>';
+    h += '<div class="acts"><button class="btn pri" id="rcopy">העתק</button><button class="btn alt" id="rwa">וואטסאפ</button>' +
+         (navigator.share ? '<button class="btn alt" id="rsh">שיתוף</button>' : '') + '</div>';
+    const sh = document.getElementById('sheet'); sh.innerHTML = h;
+    document.getElementById('sx').onclick = closeSheet;
+    document.getElementById('rn0').onclick = () => { S.repNames = false; paint(); };
+    document.getElementById('rn1').onclick = () => { S.repNames = true; paint(); };
+    document.getElementById('rcopy').onclick = () => copyText(t, 'הדוח הועתק');
+    document.getElementById('rwa').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank');
+    const rs = document.getElementById('rsh'); if (rs) rs.onclick = () => navigator.share({ text: t }).catch(() => {});
+  };
+  paint();
+  const sh = document.getElementById('sheet');
+  sh.scrollTop = 0; sh.style.transform = '';
+  sh.classList.add('open'); document.getElementById('sbg').classList.add('open'); document.body.style.overflow = 'hidden';
+  try { if (!history.state || !history.state.sheet) history.pushState({ sheet: 1 }, ''); } catch(e){}
+}
+
+function copyText(t, okMsg){
+  const done = () => toast(okMsg || 'הפרטים הועתקו');
   const fallback = () => { const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch(e){ toast('לא ניתן להעתיק'); } ta.remove(); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
 }
@@ -406,6 +539,7 @@ function bindRows(){ document.querySelectorAll('[data-s]').forEach(b => b.onclic
 function bind(){
   document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { S.mode='quals'; S.group=b.dataset.g; S.q=null; render(); });
   document.querySelectorAll('[data-search]').forEach(b => b.onclick = () => { S.mode='search'; render(); });
+  document.querySelectorAll('[data-att]').forEach(b => b.onclick = () => { S.mode='att'; render(); });
   document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { S.team=b.dataset.t; render(); });
   document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { S.q=+b.dataset.q; render(); const r=document.getElementById('res'); if (r) setTimeout(()=>r.scrollIntoView({behavior:'smooth',block:'start'}),50); });
   bindRows();
