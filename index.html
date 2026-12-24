@@ -130,7 +130,7 @@
   body.locked .datebar,body.locked .upd{display:none}
   .loading{padding:60px 20px;text-align:center;color:var(--sub)}
   .err{background:#fce8e6;color:#a50e0e;margin:16px;padding:14px;border-radius:12px}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 16px 0}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:12px 16px 0}
   .stat{border-radius:12px;padding:10px 12px}
   .stat .sv{font-family:Roboto,sans-serif;font-size:26px;font-weight:700;line-height:1.1}
   .stat .sk{font-size:13px;font-weight:500;margin-top:2px}
@@ -440,15 +440,14 @@ function buckets(list){
   });
   return b;
 }
-function attList(team){ return D.soldiers.filter(s => s.inForecast && (team ? s.team === team : teamOk(s))); }
+function attList(team){ return D.soldiers.filter(s => s.inForecast && st(s, S.di) !== 'out' && (team ? s.team === team : teamOk(s))); }
 function attTeams(){ return teamsList().filter(t => t !== 'הכל' && D.soldiers.some(s => s.inForecast && s.team === t)); }
 
 function attView(){
   const list = attList(), b = buckets(list);
   let h = '<div class="stats">' +
     '<div class="stat in"><div class="sv">' + b.inU.length + '</div><div class="sk">בפלוגה</div></div>' +
-    '<div class="stat home"><div class="sv">' + b.home.length + '</div><div class="sk">בבית</div></div>' +
-    '<div class="stat out"><div class="sv">' + b.out.length + '</div><div class="sk">לא בתעסוקה</div></div></div>';
+    '<div class="stat home"><div class="sv">' + b.home.length + '</div><div class="sk">בבית</div></div></div>';
   const mv = [];
   if (b.arr.length) mv.push('מגיעים היום ' + b.arr.length);
   if (b.lv.length) mv.push('יוצאים היום ' + b.lv.length);
@@ -481,7 +480,6 @@ function reportText(names){
   const L = ['*דוח מצב · פלס״ר 6646' + (S.team !== 'הכל' ? ' · ' + teamLabel(S.team) : '') + '*', 'יום ' + dow(d) + ' ' + fullDate(d) + (D.notes && D.notes[di] ? ' · ' + D.notes[di] : ''), ''];
   L.push('בפלוגה: ' + b.inU.length);
   L.push('בבית: ' + b.home.length);
-  if (b.out.length) L.push('לא בתעסוקה: ' + b.out.length);
   if (b.arr.length || b.lv.length) L.push('מגיעים היום: ' + b.arr.length + ' · יוצאים היום: ' + b.lv.length);
   const nm = s => fullName(s);
   const back = s => { const r = nextReturn(s, di); return nm(s) + (r ? ' (חוזר ' + fmt(r) + ')' : ''); };
