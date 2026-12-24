@@ -2,6 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#c8161b">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>פלס״ר 6646</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,16 +19,16 @@
   :root{
     --red:#c8161b; --red-dark:#5b1b19; --ink:#0f0f0f; --sub:#606060; --line:#e5e5e5;
     --chip:#f2f2f2; --chip-hover:#e5e5e5; --bg:#ffffff;
-    --in:#1e8e3e; --in-soft:#e6f4ea; --home:#b06000; --home-soft:#fef7e0; --out:#80868b; --out-soft:#f1f3f4;
+    --in:#1e8e3e; --in-soft:#e6f4ea; --home:#b06000; --home-soft:#fef7e0; --out:#80868b; --out-soft:#f1f3f4; --lv:#c5221f; --lv-soft:#fce8e6;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html{background:#fff linear-gradient(110deg,#d3171a 0%,#9a1a19 55%,#5b1b19 100%) top/100% 50vh no-repeat}
+  html{background:#fff linear-gradient(#c8161b,#c8161b) top/100% 50vh no-repeat}
   body{min-height:100vh;}
   html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,Roboto,Arial,sans-serif;font-size:15px}
   button{font-family:inherit;cursor:pointer}
   .num{font-family:Roboto,Heebo,sans-serif}
 
-  header{position:sticky;top:0;z-index:10;background:linear-gradient(110deg,#d3171a 0%,#9a1a19 55%,#5b1b19 100%);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+  header{position:sticky;top:0;z-index:10;background:#c8161b;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
   .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .brand{display:flex;align-items:center;gap:12px}
   .logo{width:58px;flex:0 0 auto}
@@ -66,7 +67,8 @@
   .sh{display:flex;align-items:center;gap:8px;padding:0 16px 6px;font-size:16px;font-weight:700}
   .sh .c{font-family:Roboto,sans-serif;font-size:14px;font-weight:500;color:var(--sub)}
   .sh .dot{width:8px;height:8px;border-radius:50%}
-  .in .dot{background:var(--in)} .home .dot{background:var(--home)} .out .dot{background:var(--out)}
+  .in .dot{background:var(--in)} .home .dot{background:var(--home)} .out .dot{background:var(--out)} .lv .dot{background:var(--lv)}
+  .tag.lv{background:var(--lv-soft);color:var(--lv)}
   .row{display:flex;align-items:center;gap:12px;padding:8px 16px;min-height:60px;width:100%;border:0;background:none;text-align:right;color:var(--ink)}
   .row:active{background:#f2f2f2}
   .av{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;background:var(--red-dark)}
@@ -130,11 +132,11 @@
   body.locked .datebar,body.locked .upd{display:none}
   .loading{padding:60px 20px;text-align:center;color:var(--sub)}
   .err{background:#fce8e6;color:#a50e0e;margin:16px;padding:14px;border-radius:12px}
-  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:12px 16px 0}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 16px 0}
   .stat{border-radius:12px;padding:10px 12px}
   .stat .sv{font-family:Roboto,sans-serif;font-size:26px;font-weight:700;line-height:1.1}
   .stat .sk{font-size:13px;font-weight:500;margin-top:2px}
-  .stat.in{background:var(--in-soft);color:var(--in)} .stat.home{background:var(--home-soft);color:var(--home)} .stat.out{background:var(--out-soft);color:var(--out)}
+  .stat.in{background:var(--in-soft);color:var(--in)} .stat.home{background:var(--home-soft);color:var(--home)} .stat.out{background:var(--out-soft);color:var(--out)} .stat.lv{background:var(--lv-soft);color:var(--lv)}
   .moves{font-size:13px;color:var(--sub);padding:8px 16px 0}
   .tools{display:flex;align-items:center;gap:8px;padding:12px 16px 0}
   .tgl{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 12px;border:1px solid var(--line);border-radius:20px;background:#fff;font-size:14px;font-weight:500;color:var(--ink)}
@@ -268,7 +270,8 @@ function teamsList(){
   return ['הכל', ...set];
 }
 function groups(){ return [...new Set(D.quals.map(q => groupName(q.group)))]; }
-function countIn(qi){ return D.soldiers.filter(s => s.quals.includes(qi) && teamOk(s) && st(s, S.di) === 'in').length; }
+function isLeaving(s, di){ return s.inForecast && LEAVING.includes(s.days[di] || ''); }
+function countIn(qi){ return D.soldiers.filter(s => s.quals.includes(qi) && teamOk(s) && st(s, S.di) === 'in' && !isLeaving(s, S.di)).length; }
 
 function render(){
   const app = document.getElementById('app');
@@ -321,21 +324,26 @@ function qualResults(){
 
 function sections(list){
   const di = S.di;
-  const inU = [], home = [], out = [];
-  list.forEach(s => { const x = st(s, di); (x==='in' ? inU : x==='home' ? home : out).push(s); });
+  const inU = [], lvU = [], home = [], out = [];
+  list.forEach(s => { const x = st(s, di); (x==='in' ? (isLeaving(s, di) ? lvU : inU) : x==='home' ? home : out).push(s); });
   const byName = (a,b) => (a.team + a.first).localeCompare(b.team + b.first, 'he', {numeric:true});
-  inU.sort(byName); out.sort(byName);
+  inU.sort(byName); lvU.sort(byName); out.sort(byName);
   home.sort((a,b) => (nextReturn(a,di)||'9').localeCompare(nextReturn(b,di)||'9') || byName(a,b));
 
   let h = '<div class="sec in"><div class="sh"><span class="dot"></span>בפלוגה <span class="c">' + inU.length + '</span></div>';
   h += inU.length ? inU.map(s => {
     const v = s.days[di]; let tag = '';
     if (ARRIVING.includes(v)) tag = '<span class="tag in">מגיע היום</span>';
-    else if (LEAVING.includes(v)) tag = '<span class="tag">יוצא היום</span>';
     const l = nextLeave(s, di);
-    return row(s, teamLabel(s.team) + (l && !tag ? ' · יוצא ' + dow(l) + ' ' + fmt(l) : ''), tag);
+    return row(s, teamLabel(s.team) + (l ? ' · יוצא ' + dow(l) + ' ' + fmt(l) : ''), tag);
   }).join('') : '<div class="empty" style="padding:12px 16px">אין אף אחד בפלוגה בתאריך הזה</div>';
   h += '</div>';
+
+  if (lvU.length){
+    h += '<div class="sec lv"><div class="sh"><span class="dot"></span>יוצאים היום <span class="c">' + lvU.length + '</span></div>';
+    h += lvU.map(s => { const r = nextReturn(s, di); return row(s, teamLabel(s.team) + (r ? ' · חוזר ' + dow(r) + ' ' + fmt(r) : ''), '<span class="tag lv">יוצא</span>'); }).join('');
+    h += '</div>';
+  }
 
   h += '<div class="sec home"><div class="sh"><span class="dot"></span>בבית <span class="c">' + home.length + '</span></div>';
   h += home.map(s => { const r = nextReturn(s, di); return row(s, teamLabel(s.team) + ' · ' + (r ? 'חוזר ' + dow(r) + ' ' + fmt(r) : 'לא צפוי לחזור')); }).join('');
@@ -357,7 +365,7 @@ function searchResults(){
   return list.slice(0, 40).map(s => {
     const x = st(s, S.di);
     const r = x !== 'in' && s.inForecast ? nextReturn(s, S.di) : null;
-    const lbl = x==='in' ? 'בפלוגה' : x==='home' ? 'בבית' + (r ? ' · חוזר ' + fmt(r) : '') : 'לא בתעסוקה';
+    const lbl = x==='in' ? (isLeaving(s, S.di) ? 'יוצא היום' : 'בפלוגה') : x==='home' ? 'בבית' + (r ? ' · חוזר ' + fmt(r) : '') : 'לא בתעסוקה';
     return row(s, teamLabel(s.team) + ' · ' + lbl);
   }).join('');
 }
@@ -434,9 +442,9 @@ function buckets(list){
   const di = S.di, b = { inU: [], home: [], out: [], arr: [], lv: [] };
   list.forEach(s => {
     const x = st(s, di), v = s.days[di] || '';
-    (x==='in' ? b.inU : x==='home' ? b.home : b.out).push(s);
+    if (x === 'in' && LEAVING.includes(v)) b.lv.push(s);
+    else (x==='in' ? b.inU : x==='home' ? b.home : b.out).push(s);
     if (ARRIVING.includes(v)) b.arr.push(s);
-    if (LEAVING.includes(v)) b.lv.push(s);
   });
   return b;
 }
@@ -447,10 +455,10 @@ function attView(){
   const list = attList(), b = buckets(list);
   let h = '<div class="stats">' +
     '<div class="stat in"><div class="sv">' + b.inU.length + '</div><div class="sk">בפלוגה</div></div>' +
+    '<div class="stat lv"><div class="sv">' + b.lv.length + '</div><div class="sk">יוצאים היום</div></div>' +
     '<div class="stat home"><div class="sv">' + b.home.length + '</div><div class="sk">בבית</div></div></div>';
   const mv = [];
   if (b.arr.length) mv.push('מגיעים היום ' + b.arr.length);
-  if (b.lv.length) mv.push('יוצאים היום ' + b.lv.length);
   if (D.notes && D.notes[S.di]) mv.push(esc(D.notes[S.di]));
   if (mv.length) h += '<div class="moves">' + mv.join(' · ') + '</div>';
   h += '<div class="tools">' + (S.team === 'הכל' ? '<button class="tgl ' + (S.split ? 'on' : '') + '" id="split"><i></i>לפי צוותים</button>' : '') +
@@ -462,7 +470,7 @@ function attView(){
     attTeams().forEach(t => {
       const tl = attList(t), tb = buckets(tl);
       h += '<details class="tm"><summary>' + esc(teamLabel(t)) + '<span class="tc"><span class="num" style="background:var(--in-soft);color:var(--in)">בפלוגה ' + tb.inU.length +
-           '</span><span class="num" style="background:var(--home-soft);color:var(--home)">בבית ' + tb.home.length + '</span></span></summary>' + sections(tl) + '</details>';
+           '</span>' + (tb.lv.length ? '<span class="num" style="background:var(--lv-soft);color:var(--lv)">יוצאים ' + tb.lv.length + '</span>' : '') + '<span class="num" style="background:var(--home-soft);color:var(--home)">בבית ' + tb.home.length + '</span></span></summary>' + sections(tl) + '</details>';
     });
     h += '</div>';
   } else h += sections(list);
@@ -479,26 +487,28 @@ function reportText(names){
   const di = S.di, d = D.dates[di], b = buckets(attList());
   const L = ['*דוח מצב · פלס״ר 6646' + (S.team !== 'הכל' ? ' · ' + teamLabel(S.team) : '') + '*', 'יום ' + dow(d) + ' ' + fullDate(d) + (D.notes && D.notes[di] ? ' · ' + D.notes[di] : ''), ''];
   L.push('בפלוגה: ' + b.inU.length);
+  L.push('יוצאים היום: ' + b.lv.length);
   L.push('בבית: ' + b.home.length);
-  if (b.arr.length || b.lv.length) L.push('מגיעים היום: ' + b.arr.length + ' · יוצאים היום: ' + b.lv.length);
+  if (b.arr.length) L.push('מגיעים היום: ' + b.arr.length);
   const nm = s => fullName(s);
   const back = s => { const r = nextReturn(s, di); return nm(s) + (r ? ' (חוזר ' + fmt(r) + ')' : ''); };
   const teams = S.team === 'הכל' ? attTeams() : [S.team];
   if (S.team === 'הכל'){
     L.push('', '*לפי צוותים*');
-    teams.forEach(t => { const tb = buckets(attList(t)); L.push(teamLabel(t) + ': בפלוגה ' + tb.inU.length + ' · בבית ' + tb.home.length); });
+    teams.forEach(t => { const tb = buckets(attList(t)); L.push(teamLabel(t) + ': בפלוגה ' + tb.inU.length + (tb.lv.length ? ' · יוצאים ' + tb.lv.length : '') + ' · בבית ' + tb.home.length); });
   }
   if (names){
     teams.forEach(t => {
       const tb = buckets(attList(t));
       L.push('', '*' + teamLabel(t) + '*');
       L.push('בפלוגה (' + tb.inU.length + '): ' + (tb.inU.map(nm).join(', ') || '—'));
+      if (tb.lv.length) L.push('יוצאים היום (' + tb.lv.length + '): ' + tb.lv.map(back).join(', '));
       L.push('בבית (' + tb.home.length + '): ' + (tb.home.map(back).join(', ') || '—'));
     });
   } else {
     const tag = s => nm(s) + (S.team === 'הכל' ? ' (' + teamLabel(s.team).replace('צוות ', '') + ')' : '');
     if (b.arr.length) L.push('', '*מגיעים היום:* ' + b.arr.map(tag).join(', '));
-    if (b.lv.length) L.push('', '*יוצאים היום:* ' + b.lv.map(tag).join(', '));
+    if (b.lv.length) L.push('', '*יוצאים היום:* ' + b.lv.map(s => tag(s) + (nextReturn(s, di) ? ' – חוזר ' + fmt(nextReturn(s, di)) : '')).join(', '));
   }
   return L.join('\n');
 }
