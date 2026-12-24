@@ -133,7 +133,8 @@
   .loading{padding:60px 20px;text-align:center;color:var(--sub)}
   .err{background:#fce8e6;color:#a50e0e;margin:16px;padding:14px;border-radius:12px}
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 16px 0}
-  .stat{border-radius:12px;padding:10px 12px}
+  .stat{border-radius:12px;padding:10px 12px;border:0;text-align:right;font-family:inherit;width:100%;cursor:pointer}
+  .stat:active{filter:brightness(.95)}
   .stat .sv{font-family:Roboto,sans-serif;font-size:26px;font-weight:700;line-height:1.1}
   .stat .sk{font-size:13px;font-weight:500;margin-top:2px}
   .stat.in{background:var(--in-soft);color:var(--in)} .stat.home{background:var(--home-soft);color:var(--home)} .stat.out{background:var(--out-soft);color:var(--out)} .stat.lv{background:var(--lv-soft);color:var(--lv)}
@@ -454,9 +455,9 @@ function attTeams(){ return teamsList().filter(t => t !== 'הכל' && D.soldiers
 function attView(){
   const list = attList(), b = buckets(list);
   let h = '<div class="stats">' +
-    '<div class="stat in"><div class="sv">' + b.inU.length + '</div><div class="sk">בפלוגה</div></div>' +
-    '<div class="stat lv"><div class="sv">' + b.lv.length + '</div><div class="sk">יוצאים היום</div></div>' +
-    '<div class="stat home"><div class="sv">' + b.home.length + '</div><div class="sk">בבית</div></div></div>';
+    '<button class="stat in" data-jump="in"><div class="sv">' + b.inU.length + '</div><div class="sk">בפלוגה</div></button>' +
+    '<button class="stat lv" data-jump="lv"><div class="sv">' + b.lv.length + '</div><div class="sk">יוצאים היום</div></button>' +
+    '<button class="stat home" data-jump="home"><div class="sv">' + b.home.length + '</div><div class="sk">בבית</div></button></div>';
   const mv = [];
   if (b.arr.length) mv.push('מגיעים היום ' + b.arr.length);
   if (D.notes && D.notes[S.di]) mv.push(esc(D.notes[S.di]));
@@ -480,6 +481,14 @@ function bindAtt(){
   const sp = document.getElementById('split');
   if (sp) sp.onclick = () => { S.split = !S.split; render(); };
   document.getElementById('rep').onclick = openReport;
+  document.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => {
+    const k = b.dataset.jump;
+    if (S.split){ S.split = false; render(); }
+    const el = document.querySelector('#res .sec.' + k);
+    if (!el){ toast('אין אף אחד בקטגוריה הזאת'); return; }
+    const hh = document.querySelector('header').offsetHeight;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - hh - 8, behavior: 'smooth' });
+  });
 }
 
 function fullDate(iso){ const p = iso.split('-'); return (+p[2]) + '/' + (+p[1]) + '/' + p[0]; }
